@@ -3,1194 +3,364 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raiane Fonseca | Contadora</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0a0a0a;
-            color: #fff;
-            overflow-x: hidden;
-        }
-
-        .header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 20px 5%;
-            background: rgba(10, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(0, 255, 157, 0.1);
-        }
-
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            background: linear-gradient(135deg, #00ff9d, #00b8ff);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: #fff;
-            text-decoration: none;
-            transition: color 0.3s;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .nav-links a:hover {
-            color: #00ff9d;
-        }
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 100px 5%;
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(0, 255, 157, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            top: -200px;
-            right: -200px;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(0, 184, 255, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            bottom: -150px;
-            left: -150px;
-            animation: float 8s ease-in-out infinite reverse;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-30px) rotate(180deg); }
-        }
-
-        .hero-content {
-            max-width: 1400px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-text h1 {
-            font-size: 56px;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #00ff9d, #00b8ff);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-text p {
-            font-size: 20px;
-            color: #b0b0b0;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 20px;
-            margin-top: 40px;
-        }
-
-        .btn {
-            padding: 15px 35px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            display: inline-block;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 14px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00ff9d, #00b8ff);
-            color: #0a0a0a;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 255, 157, 0.3);
-        }
-
-        .btn-secondary {
-            border: 2px solid #00ff9d;
-            color: #00ff9d;
-        }
-
-        .btn-secondary:hover {
-            background: #00ff9d;
-            color: #0a0a0a;
-        }
-
-        .hero-image {
-            position: relative;
-        }
-
-        .profile-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 30px;
-            padding: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .profile-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #00ff9d, #00b8ff);
-        }
-
-        .services {
-            padding: 120px 5%;
-            background: #0f0f0f;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 42px;
-            margin-bottom: 60px;
-        }
-
-        .services-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .service-card {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 40px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s;
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (min-width: 769px) {
-            .service-card {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-        }
-
-        .service-card.visible {
-            animation: fadeInUp 0.6s forwards;
-        }
-
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(0, 255, 157, 0.3);
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .service-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #00ff9d, #00b8ff);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 36px;
-            margin-bottom: 25px;
-        }
-
-        .service-card h3 {
-            font-size: 24px;
-            margin-bottom: 15px;
-            color: #00ff9d;
-        }
-
-        .service-card p {
-            color: #b0b0b0;
-            line-height: 1.6;
-        }
-
-        .about {
-            padding: 120px 5%;
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
-        }
-
-        .about-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .about-text {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        @media (min-width: 769px) {
-            .about-text {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-        }
-
-        .about-text.visible {
-            animation: slideInLeft 0.8s forwards;
-        }
-
-        @keyframes slideInLeft {
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .about-text h2 {
-            font-size: 42px;
-            margin-bottom: 30px;
-        }
-
-        .about-text p {
-            color: #b0b0b0;
-            line-height: 1.8;
-            margin-bottom: 20px;
-            font-size: 18px;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 36px;
-            font-weight: bold;
-            background: linear-gradient(135deg, #00ff9d, #00b8ff);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .stat-label {
-            color: #b0b0b0;
-            margin-top: 10px;
-        }
-
-        .contact {
-            padding: 120px 5%;
-            background: #0f0f0f;
-        }
-
-        .contact-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-        }
-
-        .contact-info {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (min-width: 769px) {
-            .contact-info {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-        }
-
-        .contact-info.visible {
-            animation: fadeInUp 0.8s forwards;
-        }
-
-        .contact-info h2 {
-            font-size: 42px;
-            margin-bottom: 30px;
-        }
-
-        .contact-methods {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-            margin-top: 40px;
-        }
-
-        .contact-method {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s;
-            text-decoration: none;
-            color: #fff;
-        }
-
-        .contact-method:hover {
-            border-color: rgba(0, 255, 157, 0.3);
-            transform: translateX(10px);
-        }
-
-        .contact-method-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #00ff9d, #00b8ff);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-        }
-
-        .contact-form {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 40px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (min-width: 769px) {
-            .contact-form {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-        }
-
-        .contact-form.visible {
-            animation: fadeInUp 0.8s 0.2s forwards;
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 10px;
-            color: #00ff9d;
-            font-weight: 600;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 15px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            color: #fff;
-            font-size: 16px;
-            transition: all 0.3s;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #00ff9d;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        .footer {
-            padding: 40px 5%;
-            background: #0a0a0a;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-
-        .social-link {
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: #fff;
-            font-size: 20px;
-            transition: all 0.3s;
-        }
-
-        .social-link:hover {
-            background: linear-gradient(135deg, #00ff9d, #00b8ff);
-            transform: translateY(-5px);
-        }
-
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 6px;
-            cursor: pointer;
-            z-index: 1001;
-        }
-
-        .menu-toggle span {
-            width: 28px;
-            height: 3px;
-            background: linear-gradient(135deg, #00ff9d, #00b8ff);
-            border-radius: 3px;
-            transition: all 0.3s;
-        }
-
-        .menu-toggle.active span:nth-child(1) {
-            transform: rotate(45deg) translate(8px, 8px);
-        }
-
-        .menu-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .menu-toggle.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -7px);
-        }
-
-        /* Tablet (768px - 1024px) */
-        @media (max-width: 1024px) {
-            .hero-text h1 {
-                font-size: 48px;
-            }
-
-            .hero-text p {
-                font-size: 18px;
-            }
-
-            .section-title {
-                font-size: 36px;
-            }
-
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 25px;
-            }
-
-            .about-content {
-                gap: 50px;
-            }
-
-            .stats {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 20px;
-            }
-        }
-
-        /* Mobile grande e Tablet pequeno (481px - 768px) */
-        @media (max-width: 768px) {
-            .header {
-                padding: 15px 4%;
-            }
-
-            .menu-toggle {
-                display: flex;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 70%;
-                max-width: 300px;
-                height: 100vh;
-                background: rgba(10, 10, 10, 0.98);
-                backdrop-filter: blur(20px);
-                flex-direction: column;
-                padding: 100px 30px 30px;
-                gap: 30px;
-                transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-                border-left: 1px solid rgba(0, 255, 157, 0.2);
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .nav-links a {
-                font-size: 18px;
-                padding: 10px 0;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            }
-
-            .hero {
-                padding: 80px 4% 60px;
-                min-height: auto;
-            }
-
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .hero-text h1 {
-                font-size: 36px;
-            }
-
-            .hero-text p {
-                font-size: 16px;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .btn {
-                width: 100%;
-                text-align: center;
-                padding: 14px 30px;
-            }
-
-            .profile-card {
-                padding: 30px;
-            }
-
-            .services {
-                padding: 80px 4%;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .service-card {
-                padding: 30px;
-            }
-
-            .service-icon {
-                width: 70px;
-                height: 70px;
-                font-size: 32px;
-            }
-
-            .about {
-                padding: 80px 4%;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .about-text h2 {
-                font-size: 32px;
-            }
-
-            .about-text p {
-                font-size: 16px;
-            }
-
-            .stats {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 15px;
-            }
-
-            .stat-number {
-                font-size: 28px;
-            }
-
-            .stat-label {
-                font-size: 14px;
-            }
-
-            .contact {
-                padding: 80px 4%;
-            }
-
-            .contact-container {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .contact-info h2 {
-                font-size: 32px;
-            }
-
-            .contact-form {
-                padding: 30px;
-            }
-
-            .section-title {
-                font-size: 32px;
-                margin-bottom: 40px;
-            }
-        }
-
-        /* Mobile pequeno (até 480px) */
-        @media (max-width: 480px) {
-            .logo {
-                font-size: 20px;
-            }
-
-            .hero {
-                padding: 70px 5% 50px;
-            }
-
-            .hero-text h1 {
-                font-size: 28px;
-                margin-bottom: 15px;
-            }
-
-            .hero-text p {
-                font-size: 15px;
-                margin-bottom: 25px;
-            }
-
-            .cta-buttons {
-                margin-top: 30px;
-            }
-
-            .btn {
-                padding: 12px 25px;
-                font-size: 13px;
-            }
-
-            .profile-card {
-                padding: 25px;
-            }
-
-            .profile-card h3 {
-                font-size: 24px !important;
-            }
-
-            .services {
-                padding: 60px 5%;
-            }
-
-            .section-title {
-                font-size: 28px;
-                margin-bottom: 30px;
-            }
-
-            .service-card {
-                padding: 25px;
-            }
-
-            .service-card h3 {
-                font-size: 20px;
-            }
-
-            .service-icon {
-                width: 60px;
-                height: 60px;
-                font-size: 28px;
-            }
-
-            .about {
-                padding: 60px 5%;
-            }
-
-            .about-text h2 {
-                font-size: 28px;
-                margin-bottom: 20px;
-            }
-
-            .about-text p {
-                font-size: 15px;
-            }
-
-            .stats {
-                grid-template-columns: 1fr;
-                gap: 20px;
-                margin-top: 30px;
-            }
-
-            .stat-number {
-                font-size: 32px;
-            }
-
-            .stat-label {
-                font-size: 15px;
-            }
-
-            .contact {
-                padding: 60px 5%;
-            }
-
-            .contact-info h2 {
-                font-size: 28px;
-            }
-
-            .contact-info p {
-                font-size: 16px;
-            }
-
-            .contact-method {
-                padding: 15px;
-            }
-
-            .contact-method-icon {
-                width: 45px;
-                height: 45px;
-                font-size: 20px;
-            }
-
-            .contact-form {
-                padding: 25px;
-            }
-
-            .contact-form h3 {
-                font-size: 20px !important;
-                margin-bottom: 25px !important;
-            }
-
-            .form-group {
-                margin-bottom: 20px;
-            }
-
-            .form-group input,
-            .form-group textarea {
-                padding: 12px;
-                font-size: 15px;
-            }
-
-            .social-link {
-                width: 45px;
-                height: 45px;
-                font-size: 18px;
-            }
-
-            .footer {
-                padding: 30px 5%;
-            }
-
-            .footer p {
-                font-size: 14px;
-            }
-
-            .hero::before,
-            .hero::after {
-                display: none;
-            }
-        }
-
-        /* Mobile muito pequeno (até 360px) */
-        @media (max-width: 360px) {
-            .hero-text h1 {
-                font-size: 24px;
-            }
-
-            .section-title {
-                font-size: 24px;
-            }
-
-            .about-text h2,
-            .contact-info h2 {
-                font-size: 24px;
-            }
-
-            .nav-links {
-                width: 80%;
-            }
-        }
-    </style>
+    <title>Resolv Contabilidade | Raiane Fonseca, contadora</title>
+    <meta name="description" content="Contabilidade para MEIs, pequenas empresas e pessoas físicas. Abertura de empresa, contabilidade mensal, imposto de renda e departamento pessoal com atendimento direto da contadora Raiane Fonseca.">
+    <meta name="theme-color" content="#0f1a14">
+    <meta property="og:title" content="Resolv Contabilidade">
+    <meta property="og:description" content="Contabilidade feita de perto, com atendimento direto da contadora Raiane Fonseca.">
+    <meta property="og:image" content="assets/media/og-image.jpg">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/webp" href="assets/media/resolv-simbolo.webp">
+
+    <!-- Carrega primeiro o que aparece na tela inicial -->
+    <link rel="preload" as="image" href="assets/media/hero-poster.webp" fetchpriority="high">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <header class="header">
-        <nav class="nav">
-            <div class="logo">RF Contabilidade</div>
-            <div class="menu-toggle" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="M3 6l9 7 9-7"/></g></symbol>
+        <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></g></symbol>
+        <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></symbol>
+    </svg>
+
+    <!-- ====== CABEÇALHO ====== -->
+    <header class="header" id="header">
+        <nav class="nav wrap">
+            <a href="#inicio" class="brand" aria-label="Resolv Contabilidade — início">
+                <img src="assets/media/resolv-simbolo.webp" alt="" width="44" height="42">
+                <span class="brand-name">Resolv<small>contabilidade</small></span>
+            </a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#home" onclick="closeMenu()">Início</a></li>
-                <li><a href="#servicos" onclick="closeMenu()">Serviços</a></li>
-                <li><a href="#sobre" onclick="closeMenu()">Sobre</a></li>
-                <li><a href="#contato" onclick="closeMenu()">Contato</a></li>
+                <li><a href="#raiane">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#como-funciona">Como funciona</a></li>
+                <li><a href="#contato">Contato</a></li>
             </ul>
+            <a href="https://wa.me/5511988367690" target="_blank" rel="noopener" class="nav-cta">
+                <svg width="16" height="16"><use href="#i-wa"/></svg> (11) 98836-7690
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span>
+            </button>
         </nav>
     </header>
 
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>
-                    <span class="gradient-text">Raiane Fonseca</span><br>
-                    Contadora Especialista
-                </h1>
-                <p>Serviços para MEIs, Autônomos e Simples Nacional 📊<br>
-                   Assessoria contábil para PF e PJ 📊<br>
-                   100% online | Fale comigo 👇</p>
-                <div class="cta-buttons">
-                    <a href="#contato" class="btn btn-primary">Fale Comigo</a>
-                    <a href="#servicos" class="btn btn-secondary">Meus Serviços</a>
-                </div>
+    <main>
+
+    <!-- ====== HERO ====== -->
+    <section class="hero video-section" id="inicio">
+        <div class="video-bg">
+            <video id="heroVideo" muted loop playsinline autoplay preload="none"
+                poster="assets/media/hero-poster.webp"
+                data-src-sm="assets/media/escritorio-480.mp4"
+                data-src-lg="assets/media/escritorio-720.mp4"></video>
+        </div>
+
+        <div class="hero-content wrap">
+            <p class="eyebrow">Raiane Fonseca · Contadora</p>
+            <h1>Sua empresa em boas mãos, <em>e em dia com o Fisco.</em></h1>
+            <p class="hero-sub">Abertura de empresa, contabilidade mensal, impostos e departamento pessoal para MEIs, pequenas empresas e pessoas físicas. Você fala direto com a contadora, sem robô e sem fila.</p>
+            <div class="hero-actions">
+                <a href="https://wa.me/5511988367690?text=Ol%C3%A1%2C%20Raiane!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="btn btn-gold">
+                    <svg width="18" height="18"><use href="#i-wa"/></svg> Conversar no WhatsApp
+                </a>
+                <a href="#servicos" class="btn-link">Ver serviços</a>
             </div>
-            <div class="hero-image">
-                <div class="profile-card">
-                    <h3 style="font-size: 28px; margin-bottom: 20px;">Especialidades</h3>
-                    <div style="display: flex; flex-direction: column; gap: 15px;">
-                        <div style="display: flex; align-items: center; gap: 15px;">
-                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #00ff9d, #00b8ff); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px;">🏛️</div>
-                            <span>Abertura e Regularização de Empresas</span>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 15px;">
-                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #00ff9d, #00b8ff); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px;">💰</div>
-                            <span>Consultoria Financeira (PF e PJ)</span>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 15px;">
-                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #00ff9d, #00b8ff); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px;">💻</div>
-                            <span>Atendimento a MEI e Autônomos</span>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 15px;">
-                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #00ff9d, #00b8ff); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px;">📝</div>
-                            <span>Planejamento Tributário</span>
-                        </div>
-                    </div>
-                </div>
+        </div>
+
+        <ul class="hero-facts wrap">
+            <li>CRC regularizado</li>
+            <li>Atendimento online para todo o Brasil</li>
+            <li>Seg. a sex., das 8h às 18h</li>
+        </ul>
+    </section>
+
+    <!-- ====== QUEM É RAIANE ====== -->
+    <section class="raiane video-section" id="raiane">
+        <div class="video-bg video-bg--sticky">
+            <video id="raianeVideo" muted loop playsinline preload="none"
+                poster="assets/media/raiane-poster.webp"
+                data-src-sm="assets/media/raiane-480.mp4"
+                data-src-lg="assets/media/raiane-720.mp4"></video>
+        </div>
+
+        <div class="raiane-inner wrap">
+            <figure class="raiane-photo">
+                <img src="assets/media/raiane.webp" alt="Raiane Fonseca, contadora da Resolv Contabilidade" width="720" height="1079" loading="lazy" decoding="async">
+                <figcaption>Raiane Fonseca<span>Contadora · tributação e gestão</span></figcaption>
+            </figure>
+
+            <div class="raiane-text">
+                <p class="eyebrow">Quem cuida das suas contas</p>
+                <h2>Mais que uma contabilidade, um parceiro de negócios.</h2>
+                <p>A <strong>Resolv Contabilidade</strong> nasceu para oferecer serviço contábil bem feito com atendimento de gente para gente. Cada empresa tem a sua realidade, e o acompanhamento precisa respeitar isso.</p>
+                <p>O trabalho é conduzido com registro ativo no CRC e atualização constante frente às mudanças da legislação tributária, para você tomar decisões com segurança.</p>
+
+                <dl class="numbers">
+                    <div><dt>10+</dt><dd>anos de experiência</dd></div>
+                    <div><dt>200+</dt><dd>clientes ativos</dd></div>
+                    <div><dt>150+</dt><dd>empresas abertas</dd></div>
+                    <div><dt>R$ 5 mi+</dt><dd>economizados em impostos</dd></div>
+                </dl>
             </div>
         </div>
     </section>
 
-    <section id="servicos" class="services">
-        <h2 class="section-title"><span class="gradient-text">Meus Serviços</span></h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">🏢</div>
-                <h3>Abertura e Alterações de CNPJ</h3>
-                <p>Constituição, alteração e encerramento de empresas com agilidade.</p>
+    <!-- ====== DIFERENCIAIS ====== -->
+    <section class="section paper" id="diferenciais">
+        <div class="wrap">
+            <div class="section-head">
+                <p class="eyebrow">Por que a Resolv</p>
+                <h2>O que muda quando a contabilidade é feita de perto.</h2>
             </div>
-            <div class="service-card">
-                <div class="service-icon">💼</div>
-                <h3>Serviços para MEI</h3>
-                <p>Abertura, regularização, DAS, parcelamentos e organização de faturamento.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">📝</div>
-                <h3>Assessoria Contábil Mensal</h3>
-                <p>Gestão das obrigações contábeis e fiscais da empresa com acompanhamento contínuo.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">📈</div>
-                <h3>Planejamento Tributário</h3>
-                <p>Estratégias para reduzir impostos de forma legal e otimizar resultados.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🧾</div>
-                <h3>Cálculos e Obrigações</h3>
-                <p>Apuração de tributos, cálculos trabalhistas e rotinas fiscais com segurança.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">👤</div>
-                <h3>Pessoa Física e Autônomos</h3>
-                <p>Carnê-Leão, notas fiscais, regularizações de CPF e Imposto de Renda.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">💰</div>
-                <h3>Assessoria Financeira (PF e PJ)</h3>
-                <p>Organização financeira, fluxo de caixa, metas e análise para melhores decisões.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🔐</div>
-                <h3>Certificado Digital</h3>
-                <p>Emissão rápida e segura por meio de parceria certificada.</p>
+
+            <div class="diferenciais">
+                <article>
+                    <img src="assets/media/seguranca.webp" alt="" width="500" height="333" loading="lazy" decoding="async">
+                    <h3>Segurança e conformidade</h3>
+                    <p>Seu negócio em dia com as obrigações fiscais e tributárias, sem surpresas no fim do mês.</p>
+                </article>
+                <article>
+                    <img src="assets/media/agilidade.webp" alt="" width="532" height="355" loading="lazy" decoding="async">
+                    <h3>Agilidade digital</h3>
+                    <p>Documentos digitais e atendimento remoto. Você resolve tudo sem sair do lugar.</p>
+                </article>
+                <article>
+                    <img src="assets/media/consultoria.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
+                    <h3>Consultoria estratégica</h3>
+                    <p>Orientação para pagar menos imposto dentro da lei e crescer de forma sustentável.</p>
+                </article>
             </div>
         </div>
     </section>
 
-    <section id="sobre" class="about">
-        <div class="about-content">
-            <div class="about-text">
-                <h2>Sobre <span class="gradient-text">Mim</span></h2>
-                <p>Sou Raiane Fonseca, contadora com MBA em Gestão Fiscal e Tributária e MBA em Auditoria e Compliance, possuindo amplo conhecimento na área tributária e nas rotinas fiscais de empresas de todos os portes. Atuo com foco em MEI, autônomos e empresas do Simples Nacional, sempre com atendimento 100% online para facilitar o dia a dia dos meus clientes.</p>
-                <p>Tenho experiência sólida em abertura de empresa, regularização e organização empresarial, garantindo que cada negócio esteja correto perante os órgãos fiscais, evitando bloqueios, multas e prejuízos futuros.</p>
-                <p>Meu compromisso é manter sua empresa segura, auditável e em conformidade, oferecendo consultoria personalizada, suporte contínuo e estratégias que reduzem riscos e otimizam resultados.</p>
-                
-                <div class="stats">
-                    <div class="stat-item">
-                        <div class="stat-number">120+</div>
-                        <div class="stat-label">Empresas Atendidas</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">100%</div>
-                        <div class="stat-label">Obrigações enviadas no prazo</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">10+</div>
-                        <div class="stat-label">Anos de Experiência</div>
-                    </div>
+    <!-- ====== SERVIÇOS ====== -->
+    <section class="section paper paper--alt" id="servicos">
+        <div class="wrap">
+            <div class="section-head section-head--split">
+                <div>
+                    <p class="eyebrow">Serviços</p>
+                    <h2>Do CNPJ à declaração de IR.</h2>
                 </div>
+                <p>Soluções para sua empresa ficar em conformidade e continuar crescendo. Não achou o que precisa? <a href="#contato">Fale com a gente</a>.</p>
             </div>
-            <div style="background: rgba(255, 255, 255, 0.03); padding: 40px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.05);">
-                <h3 style="font-size: 28px; margin-bottom: 30px; color: #00ff9d;">Por que me escolher?</h3>
-                <div style="display: flex; flex-direction: column; gap: 20px;">
-                    <div style="display: flex; gap: 15px; align-items: start;">
-                        <span style="color: #00ff9d; font-size: 24px;">✓</span>
-                        <div>
-                            <strong style="color: #00ff9d;">Atendimento Personalizado</strong>
-                            <p style="color: #b0b0b0; margin-top: 5px;">Cada cliente recebe atenção individual e soluções customizadas.</p>
-                        </div>
+
+            <div class="servicos">
+                <article class="servico" id="abertura">
+                    <img src="assets/media/abertura.webp" alt="" width="500" height="270" loading="lazy" decoding="async">
+                    <div class="servico-body">
+                        <span class="servico-num">01</span>
+                        <h3>Abertura de empresa</h3>
+                        <p>Todo o processo de abertura do seu negócio: CNPJ, alvará, enquadramento tributário e mais.</p>
+                        <p class="servico-tags">MEI, ME e EPP · Regime tributário · Junta Comercial</p>
                     </div>
-                    <div style="display: flex; gap: 15px; align-items: start;">
-                        <span style="color: #00ff9d; font-size: 24px;">✓</span>
-                        <div>
-                            <strong style="color: #00ff9d;">Experiência Comprovada</strong>
-                            <p style="color: #b0b0b0; margin-top: 5px;">Anos de experiência ajudando empresas a crescerem.</p>
-                        </div>
+                </article>
+
+                <article class="servico" id="contabilidade">
+                    <img src="assets/media/contabilidade.webp" alt="" width="487" height="486" loading="lazy" decoding="async">
+                    <div class="servico-body">
+                        <span class="servico-num">02 <b>Mais procurado</b></span>
+                        <h3>Contabilidade mensal</h3>
+                        <p>Acompanhamento contábil mês a mês: balanços, DRE, obrigações fiscais e relatórios gerenciais.</p>
+                        <p class="servico-tags">Escrituração contábil · Obrigações acessórias · Relatórios mensais</p>
                     </div>
-                    <div style="display: flex; gap: 15px; align-items: start;">
-                        <span style="color: #00ff9d; font-size: 24px;">✓</span>
-                        <div>
-                            <strong style="color: #00ff9d;">Tecnologia e Praticidade</strong>
-                            <p style="color: #b0b0b0; margin-top: 5px;">Tudo 100% online, com segurança e agilidade.</p>
-                        </div>
+                </article>
+
+                <article class="servico" id="tributario">
+                    <img src="assets/media/tributario.webp" alt="" width="625" height="348" loading="lazy" decoding="async">
+                    <div class="servico-body">
+                        <span class="servico-num">03</span>
+                        <h3>Planejamento tributário</h3>
+                        <p>Estratégias legais para reduzir a carga tributária e aumentar a lucratividade do negócio.</p>
+                        <p class="servico-tags">Simulação de regimes · Recuperação de créditos · Otimização fiscal</p>
                     </div>
-                </div>
+                </article>
+
+                <article class="servico" id="pessoal">
+                    <img src="assets/media/pessoal.webp" alt="" width="900" height="601" loading="lazy" decoding="async">
+                    <div class="servico-body">
+                        <span class="servico-num">04</span>
+                        <h3>Departamento pessoal</h3>
+                        <p>Folha de pagamento, admissões, demissões e encargos trabalhistas.</p>
+                        <p class="servico-tags">Folha de pagamento · eSocial e FGTS · Férias e rescisões</p>
+                    </div>
+                </article>
+
+                <article class="servico" id="ir">
+                    <img src="assets/media/imposto-renda.webp" alt="" width="900" height="562" loading="lazy" decoding="async">
+                    <div class="servico-body">
+                        <span class="servico-num">05</span>
+                        <h3>Imposto de Renda</h3>
+                        <p>Declaração de IR para pessoa física e jurídica, com análise para aproveitar todas as deduções.</p>
+                        <p class="servico-tags">IRPF · IRPJ · Planejamento anual</p>
+                    </div>
+                </article>
+
+                <article class="servico" id="regularizacao">
+                    <img src="assets/media/regularizacao.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                    <div class="servico-body">
+                        <span class="servico-num">06</span>
+                        <h3>Regularização de empresa</h3>
+                        <p>Pendências fiscais, certidões negativas e reestruturação do enquadramento tributário.</p>
+                        <p class="servico-tags">Certidões negativas · Parcelamento de débitos · Reestruturação societária</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <section id="contato" class="contact">
-        <h2 class="section-title"><span class="gradient-text">Entre em Contato</span></h2>
-        <div class="contact-container">
-            <div class="contact-info">
+    <!-- ====== COMO FUNCIONA ====== -->
+    <section class="section forest" id="como-funciona">
+        <div class="wrap">
+            <div class="section-head">
+                <p class="eyebrow">Como funciona</p>
+                <h2>Quatro passos, nenhum deslocamento.</h2>
+            </div>
+            <ol class="passos">
+                <li><h3>Você entra em contato</h3><p>Pelo WhatsApp, e-mail ou pelo formulário aqui do site.</p></li>
+                <li><h3>Consulta gratuita</h3><p>Entendemos a sua necessidade numa conversa sem compromisso.</p></li>
+                <li><h3>Tudo online</h3><p>O processo inteiro acontece de forma digital, para qualquer lugar do Brasil.</p></li>
+                <li><h3>Acompanhamento contínuo</h3><p>Suporte de segunda a sexta, das 8h às 18h.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ====== DEPOIMENTOS ======
+         ATENÇÃO: substituir pelos depoimentos REAIS de clientes (com autorização).
+         Depoimentos inventados podem ser considerados publicidade enganosa. -->
+    <section class="section paper" id="depoimentos">
+        <div class="wrap">
+            <div class="section-head">
+                <p class="eyebrow">Depoimentos</p>
+                <h2>Quem já é cliente.</h2>
+            </div>
+            <div class="depoimentos">
+                <blockquote>
+                    <p>A Resolv mudou completamente a gestão da minha empresa. Antes eu vivia com medo do Fisco, agora tenho paz de espírito total.</p>
+                    <footer><strong>Marcos Rodrigues</strong> Restaurante Sabor &amp; Arte</footer>
+                </blockquote>
+                <blockquote>
+                    <p>Abri minha empresa com a Resolv em menos de uma semana. Rápido, digital e sem complicação.</p>
+                    <footer><strong>Carla Lima</strong> Studio CL Criativo</footer>
+                </blockquote>
+                <blockquote>
+                    <p>O planejamento tributário economizou mais de R$ 30 mil por ano na minha empresa.</p>
+                    <footer><strong>Pedro Torres</strong> Torres Tecnologia</footer>
+                </blockquote>
+                <blockquote>
+                    <p>Atendimento rápido, honesto e eficiente. Nunca mais tive problema com o Imposto de Renda.</p>
+                    <footer><strong>Ana Santos</strong> Clínica Vida Plena</footer>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CONTATO ====== -->
+    <section class="contato video-section" id="contato">
+        <div class="video-bg">
+            <video id="ctaVideo" muted loop playsinline preload="none"
+                poster="assets/media/raiane-poster-end.webp"
+                data-src-sm="assets/media/raiane-480.mp4"
+                data-src-lg="assets/media/raiane-720.mp4"></video>
+        </div>
+
+        <div class="contato-inner wrap">
+            <div class="contato-info">
+                <p class="eyebrow">Contato</p>
                 <h2>Vamos conversar?</h2>
-                <p style="color: #b0b0b0; font-size: 18px; line-height: 1.6;">Estou à disposição para ajudar você a resolver suas questões contábeis. Escolha a forma de contato que preferir!</p>
-                
-                <div class="contact-methods">
-                    <a href="https://wa.me/5511988367690" target="_blank" class="contact-method">
-                        <div class="contact-method-icon">📱</div>
-                        <div>
-                            <strong>WhatsApp</strong>
-                            <p style="color: #b0b0b0; margin-top: 5px;">Resposta rápida e direta</p>
-                        </div>
-                    </a>
-                    <a href="https://instagram.com/contadora.raiane" target="_blank" class="contact-method">
-                        <div class="contact-method-icon">📸</div>
-                        <div>
-                            <strong>Instagram</strong>
-                            <p style="color: #b0b0b0; margin-top: 5px;">@contadora.raiane</p>
-                        </div>
-                    </a>
-                    <a href="mailto:contadoraraianef@gmail.com" class="contact-method">
-                        <div class="contact-method-icon">✉️</div>
-                        <div>
-                            <strong>E-mail</strong>
-                            <p style="color: #b0b0b0; margin-top: 5px;">contadoraraianef@gmail.com</p>
-                        </div>
-                    </a>
-                </div>
+                <p>Conte um pouco sobre o seu negócio. A primeira conversa é gratuita e sem compromisso.</p>
+
+                <ul class="contato-lista">
+                    <li><a href="https://wa.me/5511988367690" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg><span><small>WhatsApp</small>(11) 98836-7690</span></a></li>
+                    <li><a href="mailto:contadoraraianef@gmail.com"><svg width="20" height="20"><use href="#i-mail"/></svg><span><small>E-mail</small>contadoraraianef@gmail.com</span></a></li>
+                </ul>
             </div>
 
-            <form class="contact-form" id="contact-form">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_template" value="table">
-                <h3 style="margin-bottom: 30px; font-size: 24px;">Envie uma mensagem</h3>
-                <div class="form-group">
-                    <label>Nome Completo</label>
-                    <input type="text" name="nome" required placeholder="Seu nome">
+            <form class="form" id="contactForm" novalidate>
+                <h3>Solicite uma consulta gratuita</h3>
+                <label>Nome
+                    <input type="text" name="nome" autocomplete="name" required>
+                </label>
+                <div class="form-row">
+                    <label>E-mail
+                        <input type="email" name="email" autocomplete="email">
+                    </label>
+                    <label>Telefone / WhatsApp
+                        <input type="tel" name="telefone" id="telefone" autocomplete="tel" placeholder="(00) 00000-0000">
+                    </label>
                 </div>
-                <div class="form-group">
-                    <label>E-mail</label>
-                    <input type="email" name="email" required placeholder="seu@email.com">
-                </div>
-                <div class="form-group">
-                    <label>Telefone</label>
-                    <input type="tel" name="telefone" required placeholder="(11) 99999-9999">
-                </div>
-                <div class="form-group">
-                    <label>Mensagem</label>
-                    <textarea name="mensagem" required placeholder="Como posso ajudá-lo?"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; border: none; cursor: pointer;">Enviar Mensagem</button>
+                <label>Serviço de interesse
+                    <select name="servico">
+                        <option value="">Selecione…</option>
+                        <option>Abertura de empresa</option>
+                        <option>Contabilidade mensal</option>
+                        <option>Planejamento tributário</option>
+                        <option>Departamento pessoal</option>
+                        <option>Imposto de Renda</option>
+                        <option>Regularização de empresa</option>
+                        <option>Outro</option>
+                    </select>
+                </label>
+                <label>Mensagem
+                    <textarea name="mensagem" rows="4" placeholder="Conte um pouco sobre sua empresa e o que você precisa"></textarea>
+                </label>
+                <button type="submit" class="btn btn-gold btn-full">Enviar pelo WhatsApp</button>
+                <p class="form-note" id="formNote">Ao enviar, o WhatsApp abre com a sua mensagem já escrita.</p>
             </form>
         </div>
     </section>
 
+    </main>
+
+    <!-- ====== RODAPÉ ====== -->
     <footer class="footer">
-        <div class="social-links">
-            <a href="https://wa.me/5511988367690" target="_blank" class="social-link">📱</a>
-            <a href="https://instagram.com/contadora.raiane" target="_blank" class="social-link">📸</a>
-            <a href="mailto:contadoraraianef@gmail.com" class="social-link">✉️</a>
+        <div class="wrap footer-grid">
+            <div>
+                <a href="#inicio" class="brand">
+                    <img src="assets/media/resolv-simbolo.webp" alt="" width="44" height="42" loading="lazy">
+                    <span class="brand-name">Resolv<small>contabilidade</small></span>
+                </a>
+                <p>Contabilidade para empresas que querem crescer com segurança.</p>
+            </div>
+            <div>
+                <h4>Serviços</h4>
+                <ul>
+                    <li><a href="#abertura">Abertura de empresa</a></li>
+                    <li><a href="#contabilidade">Contabilidade mensal</a></li>
+                    <li><a href="#tributario">Planejamento tributário</a></li>
+                    <li><a href="#pessoal">Departamento pessoal</a></li>
+                    <li><a href="#ir">Imposto de Renda</a></li>
+                    <li><a href="#regularizacao">Regularização</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="https://wa.me/5511988367690" target="_blank" rel="noopener">WhatsApp (11) 98836-7690</a></li>
+                    <li><a href="mailto:contadoraraianef@gmail.com">contadoraraianef@gmail.com</a></li>
+                    <li>Seg. a sex., 8h às 18h</li>
+                </ul>
+                <!-- Troque o "#" pelo link real do LinkedIn -->
+                <div class="social">
+                    <a href="https://www.instagram.com/contadora.raiane/" target="_blank" rel="noopener" aria-label="Instagram da Raiane"><svg width="18" height="18"><use href="#i-ig"/></svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg width="18" height="18"><use href="#i-in"/></svg></a>
+                </div>
+            </div>
         </div>
-        <p style="color: #b0b0b0;">&copy; 2026 Raiane Fonseca - Contadora | Todos os direitos reservados</p>
+        <div class="wrap footer-bottom">
+            <p>© <span id="ano">2026</span> Resolv Contabilidade</p>
+        </div>
     </footer>
 
-    <!-- Modal de Sucesso -->
-    <div id="success-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center;">
-        <div style="background: #1a1a2e; padding: 40px; border-radius: 20px; text-align: center; max-width: 400px; margin: 20px; border: 1px solid rgba(0, 255, 157, 0.3);">
-            <div style="font-size: 60px; margin-bottom: 20px;">✅</div>
-            <h3 style="color: #00ff9d; margin-bottom: 15px; font-size: 24px;">Mensagem Enviada!</h3>
-            <p style="color: #b0b0b0; margin-bottom: 25px;">Obrigada pelo contato! Retornarei em breve.</p>
-            <button onclick="closeModal()" class="btn btn-primary" style="border: none; cursor: pointer;">Fechar</button>
-        </div>
-    </div>
-
-    <script>
-        // Menu mobile
-        function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            const menuToggle = document.querySelector('.menu-toggle');
-            navLinks.classList.toggle('active');
-            menuToggle.classList.toggle('active');
-        }
-
-        function closeMenu() {
-            const navLinks = document.getElementById('navLinks');
-            const menuToggle = document.querySelector('.menu-toggle');
-            navLinks.classList.remove('active');
-            menuToggle.classList.remove('active');
-        }
-
-        // Fechar menu ao clicar fora
-        document.addEventListener('click', function(event) {
-            const navLinks = document.getElementById('navLinks');
-            const menuToggle = document.querySelector('.menu-toggle');
-            const nav = document.querySelector('.nav');
-            
-            if (!nav.contains(event.target) && navLinks.classList.contains('active')) {
-                closeMenu();
-            }
-        });
-
-        // Animação ao scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.service-card, .about-text, .contact-info, .contact-form').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // Form submit com FormSubmit
-        const form = document.getElementById('contact-form');
-        const modal = document.getElementById('success-modal');
-
-        form.addEventListener('submit', async function (e) {
-            e.preventDefault();
-
-            const formData = new FormData(form);
-            const actionUrl = "https://formsubmit.co/ajax/contadoraraianef@gmail.com";
-
-            try {
-                const response = await fetch(actionUrl, {
-                    method: "POST",
-                    body: formData,
-                    headers: { 'Accept': 'application/json' }
-                });
-
-                if (response.ok) {
-                    modal.style.display = "flex";
-                    form.reset();
-                } else {
-                    alert("Erro ao enviar. Tente novamente.");
-                }
-            } catch (error) {
-                alert("Erro inesperado: " + error.message);
-            }
-        });
-
-        function closeModal() {
-            modal.style.display = "none";
-        }
-    </script>
+    <a href="https://wa.me/5511988367690" target="_blank" rel="noopener" class="wa-float" aria-label="Conversar no WhatsApp">
+        <svg width="26" height="26"><use href="#i-wa"/></svg>
+    </a>
 </body>
 </html>
